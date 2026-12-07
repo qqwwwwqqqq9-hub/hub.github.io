@@ -1,12 +1,14 @@
 {
-  "name": "كورو لكجري • KURO LUXURY COCKPIT",
+  "id": "./",
+  "name": "كورو لكجري • KURO LUXURY",
   "short_name": "كورو لكجري",
-  "description": "منظومة قيادة فاخرة ومخصصة لشاشات السيارات العرضية وهوندا أكورد 2011",
+  "description": "منظومة قيادة وتشخيص ومواقيت صلاة وأدوات متكاملة لشاشات السيارات",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090a0f",
-  "theme_color": "#090a0f",
+  "orientation": "any",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
@@ -14,13 +16,19 @@
       "src": "./assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

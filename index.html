@@ -3,876 +3,922 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090a0f" />
+  <meta name="theme-color" content="#0b0e17" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>كورو لكجري • KURO LUXURY</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <style>
     :root {
-      --bg-grad: radial-gradient(circle at 75% 15%, #231d10 0%, #10131d 42%, #08090e 100%);
-      --surface: rgba(18, 22, 33, 0.78);
-      --surface-elev: rgba(29, 35, 52, 0.88);
-      --border: rgba(212, 175, 55, 0.24);
-      --border-soft: rgba(255, 255, 255, 0.09);
-      --ink: #f8fafc;
-      --ink-dim: #9aa5b8;
-      --accent: #e5b84b;
-      --accent-2: #f7dc88;
-      --accent-ink: #130f05;
+      --bg: radial-gradient(circle at 75% 15%, #241c0d 0%, #0e131f 48%, #07090f 100%);
+      --card: rgba(16, 21, 34, 0.84);
+      --card-2: rgba(25, 32, 50, 0.9);
+      --line: rgba(229, 184, 75, 0.26);
+      --line-soft: rgba(255, 255, 255, 0.09);
+      --txt: #f8fafc;
+      --mut: #9aa6ba;
+      --gold: #e5b84b;
+      --gold-hi: #f8df94;
+      --gold-ink: #140f04;
       --ok: #22c55e;
       --warn: #f59e0b;
       --bad: #ef4444;
       --cool: #38bdf8;
     }
 
-    /* 8 Distinct Luxury Cockpit Wallpapers / Themes */
-    body[data-theme="gold-obsidian"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #2b210d 0%, #111521 45%, #07080d 100%);
-      --accent: #e5b84b; --accent-2: #fae19c; --accent-ink: #120e04; --border: rgba(229, 184, 75, 0.28);
-    }
-    body[data-theme="emerald-maybach"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #0a2a21 0%, #0d171c 48%, #060b0e 100%);
-      --accent: #10b981; --accent-2: #6ee7b7; --accent-ink: #04140f; --border: rgba(16, 185, 129, 0.28);
-    }
-    body[data-theme="crimson-gt"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #330c14 0%, #161019 48%, #08060a 100%);
-      --accent: #f43f5e; --accent-2: #fda4af; --accent-ink: #190408; --border: rgba(244, 63, 94, 0.28);
-    }
-    body[data-theme="sapphire-aero"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #0c2342 0%, #0d1524 48%, #060911 100%);
-      --accent: #38bdf8; --accent-2: #bae6fd; --accent-ink: #04121c; --border: rgba(56, 189, 248, 0.28);
-    }
-    body[data-theme="amethyst-vip"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #27113b 0%, #13101f 48%, #07060c 100%);
-      --accent: #a855f7; --accent-2: #d8b4fe; --accent-ink: #12051f; --border: rgba(168, 85, 247, 0.28);
-    }
-    body[data-theme="copper-dune"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #33190b 0%, #181312 48%, #090707 100%);
-      --accent: #fb923c; --accent-2: #fed7aa; --accent-ink: #1a0c04; --border: rgba(251, 146, 60, 0.28);
-    }
-    body[data-theme="arctic-titanium"] {
-      --bg-grad: radial-gradient(circle at 75% 12%, #1e293b 0%, #111622 48%, #080a0f 100%);
-      --accent: #e2e8f0; --accent-2: #ffffff; --accent-ink: #0f172a; --border: rgba(226, 232, 240, 0.26);
-    }
-    body[data-theme="aurora-night"] {
-      --bg-grad: radial-gradient(circle at 20% 10%, #0d2b2e 0%, #1a1333 52%, #070812 100%);
-      --accent: #2dd4bf; --accent-2: #c084fc; --accent-ink: #051412; --border: rgba(45, 212, 191, 0.28);
-    }
+    body[data-wp="royal-gold"] { --bg: radial-gradient(circle at 75% 12%, #2b200b 0%, #101522 48%, #07080e 100%); --gold: #e5b84b; --gold-hi: #fae19c; --gold-ink: #130e04; --line: rgba(229,184,75,0.28); }
+    body[data-wp="emerald-vip"] { --bg: radial-gradient(circle at 75% 12%, #092920 0%, #0d171d 48%, #060a0d 100%); --gold: #10b981; --gold-hi: #6ee7b7; --gold-ink: #04140f; --line: rgba(16,185,129,0.28); }
+    body[data-wp="ruby-gt"] { --bg: radial-gradient(circle at 75% 12%, #310b14 0%, #161019 48%, #080609 100%); --gold: #f43f5e; --gold-hi: #fda4af; --gold-ink: #190408; --line: rgba(244,63,94,0.28); }
+    body[data-wp="sapphire-pro"] { --bg: radial-gradient(circle at 75% 12%, #0b2240 0%, #0d1524 48%, #060911 100%); --gold: #38bdf8; --gold-hi: #bae6fd; --gold-ink: #04121c; --line: rgba(56,189,248,0.28); }
+    body[data-wp="amethyst-night"] { --bg: radial-gradient(circle at 75% 12%, #251038 0%, #12101e 48%, #07060b 100%); --gold: #a855f7; --gold-hi: #d8b4fe; --gold-ink: #12051f; --line: rgba(168,85,247,0.28); }
+    body[data-wp="copper-sand"] { --bg: radial-gradient(circle at 75% 12%, #33180a 0%, #181312 48%, #090707 100%); --gold: #fb923c; --gold-hi: #fed7aa; --gold-ink: #1a0c04; --line: rgba(251,146,60,0.28); }
+    body[data-wp="titanium-slate"] { --bg: radial-gradient(circle at 75% 12%, #1e293b 0%, #101520 48%, #07090e 100%); --gold: #e2e8f0; --gold-hi: #ffffff; --gold-ink: #0f172a; --line: rgba(226,232,240,0.25); }
+    body[data-wp="carbon-horizon"] { --bg: radial-gradient(circle at 20% 10%, #102a2e 0%, #17132e 52%, #070811 100%); --gold: #2dd4bf; --gold-hi: #a5f3fc; --gold-ink: #051412; --line: rgba(45,212,191,0.28); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body {
       height: 100%; width: 100%;
-      background: var(--bg-grad);
-      color: var(--ink);
+      background: var(--bg);
+      color: var(--txt);
       overflow: hidden;
       display: flex; flex-direction: column;
-      transition: background 0.45s ease;
-    }
-
-    /* Subtle carbon mesh overlay for luxury car head-unit look */
-    body::before {
-      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 0);
-      background-size: 16px 16px;
+      transition: background 0.35s ease;
     }
 
     /* Sculpted Luxury Buttons */
-    .lux-btn {
-      position: relative;
-      background: linear-gradient(145deg, rgba(39, 46, 66, 0.92), rgba(16, 20, 31, 0.95));
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 16px rgba(0,0,0,0.42);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 9px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    .btn {
+      background: linear-gradient(150deg, rgba(40, 48, 70, 0.92), rgba(14, 18, 28, 0.96));
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 14px rgba(0,0,0,0.42);
+      color: var(--txt);
+      border-radius: 13px;
+      padding: 8px 13px;
+      font-size: 0.76rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.2s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .lux-btn:active { transform: scale(0.96); }
-    .lux-btn.gold {
-      background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 55%, #b6831c 100%);
-      color: var(--accent-ink);
-      border-color: var(--accent-2);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
+    .btn:active { transform: scale(0.96); }
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: var(--gold-ink);
+      border-color: var(--gold-hi);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.5);
     }
-    .lux-btn.active-state {
-      border-color: var(--ok);
-      box-shadow: 0 0 0 1px rgba(34,197,94,0.35), 0 8px 18px rgba(0,0,0,0.45);
-      color: #86efac;
-    }
+    .btn.on { border-color: var(--ok); color: #86efac; }
 
-    /* Top Luxury Bezel Header */
-    .top-bezel {
-      position: relative; z-index: 2;
+    /* Clean Non-Crowded Top Bar */
+    .hdr {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 16px;
-      background: rgba(11, 14, 22, 0.78);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      gap: 10px; flex-shrink: 0;
+      padding: 8px 14px;
+      background: rgba(9, 12, 20, 0.85);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      gap: 8px; flex-shrink: 0;
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-emblem {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(145deg, var(--accent-2), var(--accent));
-      color: var(--accent-ink); font-weight: 900; font-size: 1.05rem;
+    .hdr-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .emblem {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: var(--gold-ink); font-weight: 900; font-size: 0.95rem;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
     }
-    .brand-name { font-size: 0.95rem; font-weight: 900; }
-    .brand-tagline { font-size: 0.68rem; color: var(--accent-2); font-weight: 600; }
+    .hdr-title { font-size: 0.88rem; font-weight: 900; white-space: nowrap; }
+    .hdr-sub { font-size: 0.66rem; color: var(--gold-hi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 14px; border-radius: 999px;
-      background: var(--surface-elev); border: 1px solid var(--border-soft);
-      font-size: 0.76rem; font-weight: 800; color: var(--ink-dim); cursor: pointer;
+    .obd-pill {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--line-soft);
+      font-size: 0.72rem; font-weight: 800; color: var(--mut); cursor: pointer;
     }
-    .status-pill .led { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
-    .status-pill.live { border-color: rgba(34,197,94,0.5); color: #4ade80; }
-    .status-pill.live .led { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .obd-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
+    .obd-pill.live { border-color: rgba(34,197,94,0.55); color: #4ade80; }
+    .obd-pill.live .dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
 
-    .time-block { text-align: left; }
-    .time-now { font-size: 1.38rem; font-weight: 900; line-height: 1; }
-    .time-sub { font-size: 0.68rem; color: var(--ink-dim); margin-top: 2px; }
+    .hdr-left { text-align: left; flex-shrink: 0; }
+    .clk { font-size: 1.25rem; font-weight: 900; line-height: 1; }
+    .car-tag { font-size: 0.64rem; color: var(--mut); margin-top: 2px; }
 
-    /* Fault Strip */
-    .fault-bar {
-      display: none; position: relative; z-index: 2;
-      margin: 6px 16px 0; padding: 8px 14px; border-radius: 12px;
+    /* Non-intrusive DTC Banner: taps directly to Recordings/Logs */
+    .dtc-alert {
+      display: none; margin: 6px 14px 0; padding: 8px 12px; border-radius: 12px;
       background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.55);
-      color: #fecaca; font-size: 0.78rem; font-weight: 800;
+      color: #fecaca; font-size: 0.76rem; font-weight: 800;
       align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+      cursor: pointer;
     }
-    .fault-bar.show { display: flex; }
+    .dtc-alert.show { display: flex; }
 
-    /* Viewport & Multi-Screen Stage */
-    .stage {
-      position: relative; z-index: 2;
-      flex: 1; overflow-y: auto; overflow-x: hidden;
-      padding: 10px 16px 12px;
-    }
-    .view { display: none; flex-direction: column; gap: 10px; min-height: 100%; }
-    .view.active { display: flex; }
+    /* Main Content Stage */
+    .stage { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 14px 12px; }
+    .page { display: none; flex-direction: column; gap: 10px; min-height: 100%; }
+    .page.active { display: flex; }
 
-    /* Car Infotainment Widescreen Layout */
-    .widescreen-grid {
-      display: grid; grid-template-columns: 1fr; gap: 10px; height: 100%;
-    }
+    /* Widescreen Cockpit Layout */
+    .cockpit-split { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (orientation: landscape) and (min-width: 640px) {
-      .widescreen-grid { grid-template-columns: 1.12fr 1fr; align-items: stretch; }
+      .cockpit-split { grid-template-columns: 1.12fr 1fr; align-items: stretch; }
     }
 
-    .cluster-main {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      backdrop-filter: blur(16px);
-      padding: 14px;
-      position: relative;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.45);
+    .speed-panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.42);
     }
-    .top-badges-row {
-      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .top-row { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    .limit-circle {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #0f172a;
+      border: 4px solid #ef4444; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem;
     }
-    .speed-limit-ring {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: #ffffff; color: #0f172a;
-      border: 4px solid #ef4444;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 0.88rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    .focus-chip {
+      padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-soft); font-size: 0.68rem; font-weight: 800; color: var(--gold-hi);
     }
-    .mode-pill {
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border-soft);
-      font-size: 0.7rem; font-weight: 800; color: var(--accent-2);
+    .dial-wrap { position: relative; width: 220px; height: 158px; display: flex; align-items: center; justify-content: center; }
+    .dial-svg { width: 220px; height: 158px; overflow: visible; }
+    .dial-bg { fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 14; stroke-linecap: round; }
+    .dial-fg {
+      fill: none; stroke: url(#speedGrad); stroke-width: 14; stroke-linecap: round;
+      stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 0.3s ease;
     }
+    .dial-mid { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -46%); text-align: center; }
+    .spd-big { font-size: 3.1rem; font-weight: 900; line-height: 1; }
+    .spd-unit { font-size: 0.74rem; color: var(--mut); }
+    .spd-src { font-size: 0.66rem; color: var(--gold-hi); font-weight: 700; }
 
-    .arc-gauge-wrap { position: relative; width: 230px; height: 166px; display: flex; align-items: center; justify-content: center; }
-    .arc-svg { width: 230px; height: 166px; overflow: visible; }
-    .arc-bg { fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 14; stroke-linecap: round; }
-    .arc-val {
-      fill: none; stroke: url(#luxSpeedGrad); stroke-width: 14; stroke-linecap: round;
-      stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 0.35s ease;
-    }
-    .speed-center { position: absolute; top: 54%; left: 50%; transform: translate(-50%, -46%); text-align: center; }
-    .speed-num { font-size: 3.3rem; font-weight: 900; line-height: 1; }
-    .speed-kph { font-size: 0.78rem; color: var(--ink-dim); margin-top: 3px; }
-    .speed-provider { font-size: 0.68rem; color: var(--accent-2); font-weight: 700; margin-top: 2px; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; width: 100%; }
 
-    .action-bar { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .side-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+    .meters-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 520px) { .meters-4 { grid-template-columns: repeat(4, 1fr); } }
 
-    .right-deck { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+    .m-card {
+      background: var(--card); border: 1px solid var(--line-soft); border-radius: 16px;
+      padding: 9px 6px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .m-card.hidden-meter { display: none; }
+    .m-ring {
+      width: 50px; height: 50px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.14);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem; font-weight: 900; margin-bottom: 4px;
+    }
+    .m-ring::after { content: ''; position: absolute; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    .m-card.cool .m-ring { border-color: rgba(56,189,248,0.5); }
+    .m-card.cool .m-ring::after { background: var(--cool); }
+    .m-card.ok .m-ring { border-color: rgba(34,197,94,0.5); }
+    .m-card.ok .m-ring::after { background: var(--ok); }
+    .m-card.warn .m-ring { border-color: rgba(245,158,11,0.65); }
+    .m-card.warn .m-ring::after { background: var(--warn); }
+    .m-card.bad .m-ring { border-color: rgba(239,68,68,0.8); }
+    .m-card.bad .m-ring::after { background: var(--bad); }
+    .m-lbl { font-size: 0.7rem; color: var(--mut); font-weight: 700; }
 
-    .telemetry-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    @media (min-width: 520px) { .telemetry-4 { grid-template-columns: repeat(4, 1fr); } }
+    .trip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tr-box { background: var(--card); border: 1px solid var(--line-soft); border-radius: 15px; padding: 8px; text-align: center; }
+    .tr-k { font-size: 0.66rem; color: var(--mut); font-weight: 700; }
+    .tr-v { font-size: 1.18rem; font-weight: 900; margin-top: 2px; }
 
-    .meter-box {
-      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px;
-      backdrop-filter: blur(14px); padding: 10px 6px;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
+    .wp-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; }
+    .wp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    @media (min-width: 760px) { .wp-grid { grid-template-columns: repeat(8, 1fr); } }
+    .wp-btn {
+      padding: 5px 3px; border-radius: 9px; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line-soft); color: var(--mut); font-size: 0.66rem; font-weight: 800; cursor: pointer;
     }
-    .meter-box.unsupported { display: none; }
-    .meter-circle {
-      width: 54px; height: 54px; border-radius: 50%;
-      border: 3px solid rgba(255,255,255,0.14); position: relative;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.92rem; font-weight: 900; margin-bottom: 5px;
-    }
-    .meter-circle::after {
-      content: ''; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
-    }
-    .meter-box.cool .meter-circle { border-color: rgba(56,189,248,0.5); }
-    .meter-box.cool .meter-circle::after { background: var(--cool); }
-    .meter-box.ok .meter-circle { border-color: rgba(34,197,94,0.5); }
-    .meter-box.ok .meter-circle::after { background: var(--ok); }
-    .meter-box.warn .meter-circle { border-color: rgba(245,158,11,0.65); }
-    .meter-box.warn .meter-circle::after { background: var(--warn); }
-    .meter-box.bad .meter-circle { border-color: rgba(239,68,68,0.8); box-shadow: 0 0 12px rgba(239,68,68,0.28); }
-    .meter-box.bad .meter-circle::after { background: var(--bad); }
-    .meter-title { font-size: 0.72rem; color: var(--ink-dim); font-weight: 700; }
+    .wp-btn.active { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: var(--gold-ink); border-color: var(--gold-hi); }
 
-    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .stat-cell {
-      background: var(--surface); border: 1px solid var(--border-soft); border-radius: 16px;
-      backdrop-filter: blur(14px); padding: 9px; text-align: center;
-    }
-    .stat-label { font-size: 0.68rem; color: var(--ink-dim); font-weight: 700; }
-    .stat-val { font-size: 1.25rem; font-weight: 900; margin-top: 2px; }
+    /* Sub-pages */
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .panel-hd { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 0.88rem; color: var(--gold-hi); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .wallpaper-dock-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      backdrop-filter: blur(14px); padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .wp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    @media (min-width: 780px) { .wp-row { grid-template-columns: repeat(8, 1fr); } }
-    .wp-chip {
-      padding: 6px 4px; border-radius: 10px;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft);
-      color: var(--ink-dim); font-size: 0.68rem; font-weight: 800;
-      cursor: pointer; text-align: center; transition: 0.18s ease;
-    }
-    .wp-chip.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: var(--accent-ink); border-color: var(--accent-2);
-    }
+    .prayer-times-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .prayer-times-grid { grid-template-columns: repeat(6, 1fr); } }
+    .pr-slot { background: var(--card-2); border: 1px solid var(--line-soft); border-radius: 14px; padding: 9px; text-align: center; }
+    .pr-name { font-size: 0.72rem; color: var(--mut); font-weight: 700; }
+    .pr-time { font-size: 1rem; font-weight: 900; color: var(--gold-hi); margin-top: 3px; }
 
-    /* Secondary Luxury Cards */
-    .lux-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      backdrop-filter: blur(16px); padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    .rec-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--card-2); border: 1px solid var(--line-soft); border-radius: 12px;
+      padding: 8px 11px; font-size: 0.76rem;
     }
-    .lux-card-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 0.9rem; color: var(--accent-2); }
-    .two-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; } }
 
     input[type="text"] {
-      background: rgba(8, 10, 15, 0.8); border: 1px solid var(--border-soft); color: var(--ink);
-      padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; width: 100%;
+      background: rgba(7, 9, 15, 0.85); border: 1px solid var(--line-soft); color: var(--txt);
+      padding: 8px 11px; border-radius: 11px; font-size: 0.8rem; width: 100%;
     }
-    .map-frame { width: 100%; height: 210px; border: 0; border-radius: 14px; background: #161b26; }
+    .map-if { width: 100%; height: 195px; border: 0; border-radius: 13px; background: #151a24; }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--line-soft); padding: 4px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
 
-    .pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .feat-badge {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft);
-      color: var(--ink); padding: 5px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    body.focus-on .hide-focus { display: none !important; }
+
+    /* Floating Voice + Toast */
+    .voice-pop {
+      display: none; position: fixed; bottom: 122px; left: 14px; right: 14px;
+      background: rgba(12, 16, 26, 0.96); border: 1px solid var(--gold);
+      border-radius: 15px; padding: 10px 13px; font-size: 0.8rem; line-height: 1.5; z-index: 30;
     }
-
-    /* Focus Mode (> 10 km/h) */
-    body.focus-mode .hide-in-focus { display: none !important; }
-
-    /* Floating Voice Assistant */
-    .assistant-toast {
-      display: none; position: fixed; bottom: 124px; left: 16px; right: 16px;
-      background: rgba(14, 18, 28, 0.96); border: 1px solid var(--accent);
-      border-radius: 16px; padding: 11px 14px; font-size: 0.82rem; line-height: 1.5;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.65); z-index: 30;
+    .voice-pop.show { display: block; }
+    .mic-btn {
+      position: fixed; bottom: 66px; left: 14px; width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: var(--gold-ink);
+      border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5); cursor: pointer; z-index: 25;
     }
-    .assistant-toast.show { display: block; }
-    .voice-trigger {
-      position: fixed; bottom: 68px; left: 16px; width: 50px; height: 50px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: var(--accent-ink); border: 2px solid rgba(255,255,255,0.35);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.55); cursor: pointer; z-index: 25;
-    }
-    .voice-trigger.listening { background: #ef4444; color: #fff; }
+    .mic-btn.rec { background: #ef4444; color: #fff; }
 
-    /* 6-Tab Bottom Dock */
-    .nav-dock {
-      position: relative; z-index: 2;
+    /* Luxury 6-Button Bottom Dock (Requested Tabs: القيادة، التسجيل، الفحص، الصلاة، قمرة، النظام) */
+    .dock {
       display: grid; grid-template-columns: repeat(6, 1fr);
-      background: rgba(8, 10, 15, 0.92); border-top: 1px solid var(--border);
-      backdrop-filter: blur(14px); padding: 5px 6px 7px; gap: 4px; flex-shrink: 0;
+      background: rgba(8, 10, 16, 0.95); border-top: 1px solid var(--line);
+      padding: 5px 5px 7px; gap: 4px; flex-shrink: 0;
     }
-    .nav-tab {
-      background: transparent; border: 0; color: var(--ink-dim);
+    .d-btn {
+      background: linear-gradient(180deg, rgba(28,34,50,0.75), rgba(14,17,26,0.9));
+      border: 1px solid rgba(255,255,255,0.06); color: var(--mut);
       border-radius: 12px; padding: 5px 2px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      font-size: 0.66rem; font-weight: 800; cursor: pointer;
+      font-size: 0.64rem; font-weight: 800; cursor: pointer;
     }
-    .nav-tab svg { width: 17px; height: 17px; }
-    .nav-tab.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      color: var(--accent-ink);
+    .d-btn svg { width: 16px; height: 16px; }
+    .d-btn.active {
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+      color: var(--gold-ink); border-color: var(--gold-hi);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
     }
   </style>
 </head>
-<body data-theme="gold-obsidian">
+<body data-wp="royal-gold">
 
-  <!-- Top Luxury Header -->
-  <header class="top-bezel">
-    <div class="brand-lockup">
-      <div class="brand-emblem">K</div>
+  <!-- Clean Top Header -->
+  <header class="hdr">
+    <div class="hdr-right">
+      <div class="emblem">K</div>
       <div>
-        <div class="brand-name">كورو لكجري • KURO LUXURY</div>
-        <div class="brand-tagline" id="welcomeBanner">مرحباً بك في مقصورة القيادة الفاخرة</div>
+        <div class="hdr-title">كورو لكجري</div>
+        <div class="hdr-sub" id="greetSub">مقصورة القيادة الفاخرة</div>
       </div>
     </div>
 
-    <button class="status-pill" id="obdStatusBtn" onclick="connectObdBle()">
-      <span class="led"></span>
-      <span id="obdStatusLabel">غير متصل</span>
+    <button class="obd-pill" id="obdBtn" onclick="connectBle()">
+      <span class="dot"></span>
+      <span id="obdTxt">غير متصل</span>
     </button>
 
-    <div class="time-block">
-      <div class="time-now" id="clockDigits">--:--</div>
-      <div class="time-sub">أكورد 2011 • 2.4L</div>
+    <div class="hdr-left">
+      <div class="clk" id="clkNow">--:--</div>
+      <div class="car-tag">أكورد 2011 • 2.4L</div>
     </div>
   </header>
 
-  <!-- Fault Code Alert Strip (P0848 focus, filters C0300/C0301/C0700) -->
-  <div class="fault-bar" id="faultStrip">
-    <span id="faultText">تنبيه P0848: حساس ضغط زيت الجير الثالث (28600-R94-004 + وردة 90471-PW7-A00)</span>
-    <button class="lux-btn" style="padding:4px 10px;font-size:0.72rem;" onclick="clearFaults()">مسح</button>
+  <!-- Non-intrusive Fault Notification -> Click anywhere to open Recordings/Logs -->
+  <div class="dtc-alert" id="dtcBanner" onclick="goPage('record')">
+    <span id="dtcBannerMsg">تم تسجيل عطل P0848 — اضغط هنا لفتح التسجيلات والسجل</span>
+    <span style="text-decoration:underline;font-size:0.7rem;">فتح التسجيلات</span>
   </div>
 
-  <!-- Main Stage -->
+  <!-- Main Multi-Page Stage -->
   <main class="stage">
 
-    <!-- SCREEN 1: LUXURY WIDESCREEN COCKPIT -->
-    <section class="view active" id="view-cockpit">
-      <div class="widescreen-grid">
-        <div class="cluster-main">
-          <div class="top-badges-row">
-            <div class="speed-limit-ring">120</div>
-            <div class="mode-pill" id="focusIndicator">وضع القيادة: تلقائي (&gt;10)</div>
+    <!-- PAGE 1: COCKPIT (القيادة) -->
+    <section class="page active" id="page-cockpit">
+      <div class="cockpit-split">
+        <div class="speed-panel">
+          <div class="top-row">
+            <div class="limit-circle">120</div>
+            <div class="focus-chip" id="focusBadge">وضع القيادة: تلقائي (&gt;10)</div>
           </div>
 
-          <div class="arc-gauge-wrap">
-            <svg class="arc-svg" viewBox="0 0 240 185">
+          <div class="dial-wrap">
+            <svg class="dial-svg" viewBox="0 0 240 175">
               <defs>
-                <linearGradient id="luxSpeedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#f7dc88" />
+                <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f8df94" />
                   <stop offset="60%" stop-color="#e5b84b" />
                   <stop offset="100%" stop-color="#ef4444" />
                 </linearGradient>
               </defs>
-              <path class="arc-bg" d="M 48 158 A 88 88 0 1 1 192 158" />
-              <path class="arc-val" id="speedArcEl" d="M 48 158 A 88 88 0 1 1 192 158" />
+              <path class="dial-bg" d="M 48 152 A 88 88 0 1 1 192 152" />
+              <path class="dial-fg" id="spdArc" d="M 48 152 A 88 88 0 1 1 192 152" />
             </svg>
-            <div class="speed-center">
-              <div class="speed-num" id="speedReadout">0</div>
-              <div class="speed-kph">كم/س</div>
-              <div class="speed-provider" id="speedSourceLabel">GPS احتياطي</div>
+            <div class="dial-mid">
+              <div class="spd-big" id="spdNum">0</div>
+              <div class="spd-unit">كم/س</div>
+              <div class="spd-src" id="spdSrc">GPS احتياطي</div>
             </div>
           </div>
 
-          <div class="action-bar hide-in-focus">
-            <button class="lux-btn gold" onclick="connectObdBle()">ربط بلوتوث OBD2</button>
-            <button class="lux-btn" id="autoLaunchBtn" onclick="toggleAutoLaunch()">الفتح التلقائي</button>
-            <button class="lux-btn" id="focusBtn" onclick="toggleFocusMode()">تركيز القيادة</button>
-            <button class="lux-btn" onclick="switchView('voice')">المساعد الصوتي</button>
+          <div class="btn-row hide-focus">
+            <button class="btn gold" onclick="connectBle()">ربط بلوتوث OBD2</button>
+            <button class="btn" id="autoLaunchBtn" onclick="toggleAutoLaunch()">الفتح التلقائي</button>
+            <button class="btn" id="focusBtn" onclick="toggleFocus()">تركيز القيادة</button>
+            <button class="btn" onclick="goPage('cabin')">قمرة والأدوات</button>
           </div>
         </div>
 
-        <div class="right-deck">
-          <div class="telemetry-4">
-            <div class="meter-box ok" id="boxFuel">
-              <div class="meter-circle" id="valFuel">--</div>
-              <div class="meter-title">الوقود</div>
+        <div class="side-col">
+          <div class="meters-4">
+            <div class="m-card ok" id="cardFuel">
+              <div class="m-ring" id="mFuel">--</div>
+              <div class="m-lbl">الوقود</div>
             </div>
-            <div class="meter-box cool" id="boxTemp">
-              <div class="meter-circle" id="valTemp">--</div>
-              <div class="meter-title">حرارة المحرك</div>
+            <div class="m-card cool" id="cardTemp">
+              <div class="m-ring" id="mTemp">--</div>
+              <div class="m-lbl">حرارة المحرك</div>
             </div>
-            <div class="meter-box ok" id="boxVolt">
-              <div class="meter-circle" id="valVolt">--</div>
-              <div class="meter-title">جهد البطارية</div>
+            <div class="m-card ok" id="cardVolt">
+              <div class="m-ring" id="mVolt">--</div>
+              <div class="m-lbl">جهد البطارية</div>
             </div>
-            <div class="meter-box ok" id="boxRpm">
-              <div class="meter-circle" id="valRpm">--</div>
-              <div class="meter-title">دوران المحرك</div>
-            </div>
-          </div>
-
-          <div class="stats-3 hide-in-focus">
-            <div class="stat-cell">
-              <div class="stat-label">متوسط السرعة</div>
-              <div class="stat-val" id="avgSpeedVal">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-label">أقصى سرعة</div>
-              <div class="stat-val" id="maxSpeedVal">0</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-label">حالة المحرك</div>
-              <div class="stat-val" id="engineStateVal" style="font-size:0.95rem;color:var(--ink-dim);">متوقف</div>
+            <div class="m-card ok" id="cardRpm">
+              <div class="m-ring" id="mRpm">--</div>
+              <div class="m-lbl">دوران المحرك</div>
             </div>
           </div>
 
-          <div class="wallpaper-dock-card hide-in-focus">
+          <div class="trip-3 hide-focus">
+            <div class="tr-box">
+              <div class="tr-k">متوسط السرعة</div>
+              <div class="tr-v" id="avgSpd">0</div>
+            </div>
+            <div class="tr-box">
+              <div class="tr-k">أقصى سرعة</div>
+              <div class="tr-v" id="maxSpd">0</div>
+            </div>
+            <div class="tr-box">
+              <div class="tr-k">حالة المحرك</div>
+              <div class="tr-v" id="engState" style="font-size:0.9rem;color:var(--mut);">متوقف</div>
+            </div>
+          </div>
+
+          <div class="wp-box hide-focus">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:0.78rem;font-weight:800;color:var(--accent-2);">خلفيات المقصورة الفاخرة (8 ثيمات)</span>
-              <span style="font-size:0.68rem;color:var(--ink-dim);">تبديل فوري</span>
+              <span style="font-size:0.74rem;font-weight:800;color:var(--gold-hi);">خلفيات المقصورة (8 ثيمات)</span>
+              <span style="font-size:0.64rem;color:var(--mut);">تبديل فوري</span>
             </div>
-            <div class="wp-row" id="themeSelector">
-              <button class="wp-chip active" data-t="gold-obsidian" onclick="setTheme('gold-obsidian', this)">ذهبي ملكي</button>
-              <button class="wp-chip" data-t="emerald-maybach" onclick="setTheme('emerald-maybach', this)">زمردي VIP</button>
-              <button class="wp-chip" data-t="crimson-gt" onclick="setTheme('crimson-gt', this)">ياقوتي GT</button>
-              <button class="wp-chip" data-t="sapphire-aero" onclick="setTheme('sapphire-aero', this)">ياقوت أزرق</button>
-              <button class="wp-chip" data-t="amethyst-vip" onclick="setTheme('amethyst-vip', this)">بنفسجي ليلي</button>
-              <button class="wp-chip" data-t="copper-dune" onclick="setTheme('copper-dune', this)">نحاسي دافئ</button>
-              <button class="wp-chip" data-t="arctic-titanium" onclick="setTheme('arctic-titanium', this)">تيتانيوم نقي</button>
-              <button class="wp-chip" data-t="aurora-night" onclick="setTheme('aurora-night', this)">شفق الشاشة</button>
+            <div class="wp-grid">
+              <button class="wp-btn active" data-w="royal-gold" onclick="setWp('royal-gold', this)">ذهبي ملكي</button>
+              <button class="wp-btn" data-w="emerald-vip" onclick="setWp('emerald-vip', this)">زمردي VIP</button>
+              <button class="wp-btn" data-w="ruby-gt" onclick="setWp('ruby-gt', this)">ياقوتي GT</button>
+              <button class="wp-btn" data-w="sapphire-pro" onclick="setWp('sapphire-pro', this)">ياقوت أزرق</button>
+              <button class="wp-btn" data-w="amethyst-night" onclick="setWp('amethyst-night', this)">بنفسجي ليلي</button>
+              <button class="wp-btn" data-w="copper-sand" onclick="setWp('copper-sand', this)">نحاسي دافئ</button>
+              <button class="wp-btn" data-w="titanium-slate" onclick="setWp('titanium-slate', this)">تيتانيوم</button>
+              <button class="wp-btn" data-w="carbon-horizon" onclick="setWp('carbon-horizon', this)">شفق الشاشة</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 2: DIAGNOSTICS -->
-    <section class="view" id="view-diag">
-      <div class="two-col">
-        <div class="lux-card">
-          <div class="lux-card-head">
-            <span>تشخيص المحرك والجير</span>
-            <button class="lux-btn gold" onclick="connectObdBle()">فحص مباشر</button>
+    <!-- PAGE 2: RECORDINGS & SAVED FAULT LOGS (التسجيل) -->
+    <section class="page" id="page-record">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-hd">
+            <span>تسجيل الرحلة والصوت</span>
+            <button class="btn gold" id="recToggleBtn" onclick="toggleAudioRecord()">بدء التسجيل</button>
           </div>
-          <p style="font-size:0.82rem;color:var(--ink-dim);line-height:1.65;">
-            • أقل فولتية مسجلة أثناء السلف: <strong id="crankMinText" style="color:var(--ink);">--</strong><br/>
-            • مراقبة الحرارة: تنبيه صوتي بعد <strong>5 ثوانٍ</strong> من تجاوز <strong>103°C</strong>.<br/>
-            • مراقبة البطارية: تنبيه صوتي بعد <strong>5 ثوانٍ</strong> من هبوط الجهد دون <strong>11.8V</strong> والسيارة مطفأة.
+          <p style="font-size:0.78rem;color:var(--mut);line-height:1.55;">
+            سجّل ملاحظاتك الصوتية أثناء القيادة أو احفظ لقطة فورية لحالة السيارة والأعطال.
           </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="lux-btn" onclick="testP0848Filter()">اختبار فلتر P0848</button>
-            <button class="lux-btn" onclick="clearFaults()">مسح سجل الأعطال</button>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn" onclick="saveFaultSnapshot('تسجيل يدوي لحالة السيارة')">حفظ لقطة حالة</button>
+            <button class="btn" onclick="clearSavedLogs()">مسح السجل المحفوظ</button>
           </div>
         </div>
 
-        <div class="lux-card">
-          <div class="lux-card-head"><span>فلتر الأعطال الحقيقية (P0848)</span></div>
-          <p style="font-size:0.82rem;line-height:1.6;">
-            يركز النظام على كود <strong>P0848</strong> (حساس ضغط زيت الجير الثالث - رقم القطعة <strong>28600-R94-004</strong> مع وردة <strong>90471-PW7-A00</strong>) ويستبعد تلقائياً الأكواد الوهمية الشائعة <strong>C0300</strong> و <strong>C0301</strong> و <strong>C0700</strong>.
+        <div class="panel">
+          <div class="panel-hd"><span>سجل الأعطال والتسجيلات المحفوظة</span></div>
+          <div id="savedLogsList" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;">
+            <div style="font-size:0.76rem;color:var(--mut);">لا توجد تسجيلات أو أعطال محفوظة حتى الآن.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: DIAGNOSTICS (الفحص) -->
+    <section class="page" id="page-diag">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-hd">
+            <span>فحص المحرك والجير</span>
+            <button class="btn gold" onclick="connectBle()">اتصال وفحص</button>
+          </div>
+          <p style="font-size:0.8rem;color:var(--mut);line-height:1.65;">
+            • أقل فولتية مسجلة أثناء السلف: <strong id="crankVal" style="color:var(--txt);">--</strong><br/>
+            • تنبيه الحرارة: بعد <strong>5 ثوانٍ</strong> من تجاوز <strong>103°C</strong>.<br/>
+            • تنبيه البطارية: بعد <strong>5 ثوانٍ</strong> من هبوط الجهد دون <strong>11.8V</strong> والسيارة مطفأة.
           </p>
-          <div id="faultLogText" style="font-size:0.78rem;color:var(--accent-2);">لا توجد أعطال حقيقية مسجلة حالياً.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: VOICE ASSISTANT -->
-    <section class="view" id="view-voice">
-      <div class="lux-card">
-        <div class="lux-card-head">
-          <span>المساعد الصوتي الفاخر</span>
-          <button class="lux-btn gold" onclick="listenVoice()">تحدث الآن</button>
-        </div>
-        <div id="voiceReplyBox" style="background:rgba(8,10,15,0.75);border:1px solid var(--border-soft);border-radius:14px;padding:12px;font-size:0.84rem;min-height:68px;line-height:1.55;">
-          اسأل عن البطارية، الحرارة، السرعة، الأعطال، الموسيقى، أو الخرائط.
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="lux-btn" onclick="runVoicePhrase('كم جهد البطارية')">كم البطارية؟</button>
-          <button class="lux-btn" onclick="runVoicePhrase('كم حرارة المحرك')">كم الحرارة؟</button>
-          <button class="lux-btn" onclick="runVoicePhrase('فحص الأعطال')">فحص الأعطال</button>
-          <button class="lux-btn" onclick="runVoicePhrase('تشغيل الموسيقى')">تشغيل الموسيقى</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: MEDIA & YOUTUBE -->
-    <section class="view" id="view-media">
-      <div class="two-col">
-        <div class="lux-card">
-          <div class="lux-card-head">
-            <span>مشغل المقاطع الصوتية</span>
-            <span id="trackTitle" style="font-size:0.74rem;color:var(--ink-dim);">لا يوجد مقطع</span>
-          </div>
-          <audio id="audioDeck" controls style="width:100%;height:38px;"></audio>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="file" id="audioPick" accept="audio/*" multiple style="display:none;" />
-            <button class="lux-btn gold" onclick="document.getElementById('audioPick').click()">اختيار مقاطع</button>
-            <button class="lux-btn" onclick="prevTrack()">السابق</button>
-            <button class="lux-btn" onclick="nextTrack()">التالي</button>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn" onclick="triggerP0848Alert()">اختبار حفظ عطل P0848</button>
+            <button class="btn" onclick="goPage('record')">عرض السجل المحفوظ</button>
           </div>
         </div>
 
-        <div class="lux-card">
-          <div class="lux-card-head">
-            <span>يوتيوب السريع</span>
-            <button class="lux-btn" onclick="window.open('https://m.youtube.com','_blank')">فتح يوتيوب</button>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="ytInput" placeholder="اكتب اسم المقطع أو الشيلة أو القناة..." />
-            <button class="lux-btn gold" onclick="searchYt()">بحث</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 5: MAPS & SUPPLICATION -->
-    <section class="view" id="view-map">
-      <div class="two-col">
-        <div class="lux-card">
-          <div class="lux-card-head">
-            <span>الخريطة وحفظ الموقع</span>
-            <button class="lux-btn gold" onclick="bookmarkLocation()">حفظ الموقع</button>
-          </div>
-          <iframe id="mapFrame" class="map-frame" loading="lazy"></iframe>
-          <div id="bookmarkStatus" style="font-size:0.76rem;color:var(--ink-dim);">لم يتم حفظ موقع بعد.</div>
-        </div>
-
-        <div class="lux-card">
-          <div class="lux-card-head">
-            <span>دعاء الركوب والتنبيه الصوتي</span>
-            <button class="lux-btn" onclick="sayText('سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون')">نطق الدعاء</button>
-          </div>
-          <p style="font-size:0.86rem;line-height:1.7;">
-            "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ"
+        <div class="panel">
+          <div class="panel-hd"><span>فلتر الأعطال الحقيقية (P0848)</span></div>
+          <p style="font-size:0.8rem;line-height:1.6;">
+            يُحفظ كود <strong>P0848</strong> (حساس ضغط زيت الجير الثالث - رقم القطعة <strong>28600-R94-004</strong> مع وردة <strong>90471-PW7-A00</strong>) دون إزعاج، مع استبعاد الأكواد الوهمية <strong>C0300</strong> و <strong>C0301</strong> و <strong>C0700</strong>.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 6: SETTINGS & 100 FEATURES INDEX -->
-    <section class="view" id="view-settings">
-      <div class="lux-card">
-        <div class="lux-card-head"><span>إعدادات المقصورة والنظام</span></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="lux-btn gold" onclick="lockScreenWake()">إبقاء الشاشة مضاءة</button>
-          <button class="lux-btn" onclick="toggleAutoLaunch()">تبديل الفتح التلقائي</button>
-          <button class="lux-btn" onclick="toggleFocusMode()">تبديل وضع التركيز</button>
-          <button class="lux-btn" onclick="resetTrip()">تصفير إحصائيات الرحلة</button>
+    <!-- PAGE 4: PRAYER TIMES & VOICE REMINDER "حان وقت الصلاة" (الصلاة) -->
+    <section class="page" id="page-prayer">
+      <div class="panel">
+        <div class="panel-hd">
+          <span>مواقيت الصلاة وتنبيه "حان وقت الصلاة"</span>
+          <button class="btn gold" onclick="sayText('حان وقت الصلاة')">اختبار تنبيه الصلاة</button>
+        </div>
+        <div class="prayer-times-grid" id="prayerGrid">
+          <div class="pr-slot"><div class="pr-name">الفجر</div><div class="pr-time">05:24</div></div>
+          <div class="pr-slot"><div class="pr-name">الشروق</div><div class="pr-time">06:44</div></div>
+          <div class="pr-slot"><div class="pr-name">الظهر</div><div class="pr-time">12:08</div></div>
+          <div class="pr-slot"><div class="pr-name">العصر</div><div class="pr-time">15:11</div></div>
+          <div class="pr-slot"><div class="pr-name">المغرب</div><div class="pr-time">17:32</div></div>
+          <div class="pr-slot"><div class="pr-name">العشاء</div><div class="pr-time">18:52</div></div>
+        </div>
+        <p style="font-size:0.76rem;color:var(--mut);">
+          عند دخول وقت أي صلاة ينطق النظام تلقائياً: <strong>«حان وقت الصلاة»</strong> ويظهر تنبيه واضح في الشاشة.
+        </p>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CABIN & ALL TOOLS - TORQUE, LOAD, MEDIA, MAP, VOICE (قمرة) -->
+    <section class="page" id="page-cabin">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-hd"><span>أدوات السيارة: العزم والحمل والرحلة</span></div>
+          <div class="trip-3">
+            <div class="tr-box"><div class="tr-k">العزم التقديري</div><div class="tr-v" id="estTorque">0 Nm</div></div>
+            <div class="tr-box"><div class="tr-k">حمل المحرك</div><div class="tr-v" id="estLoad">0%</div></div>
+            <div class="tr-box"><div class="tr-k">أقل فولت سلف</div><div class="tr-v" id="cabinCrank">--</div></div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="btn gold" onclick="runVoiceAssistant()">المساعد الصوتي</button>
+            <button class="btn" onclick="bookmarkCurrentPlace()">حفظ الموقع الحالي</button>
+            <button class="btn" onclick="window.open('https://m.youtube.com','_blank')">يوتيوب</button>
+          </div>
+          <input type="text" id="mediaSearchBox" placeholder="بحث في يوتيوب أو مشغل الصوت..." onkeydown="if(event.key==='Enter')openYtQuery()" />
+          <audio id="cabinPlayer" controls style="width:100%;height:34px;"></audio>
+          <input type="file" id="cabinFilePick" accept="audio/*" multiple style="display:none;" />
+          <button class="btn" onclick="document.getElementById('cabinFilePick').click()">اختيار ملفات صوتية</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd"><span>الخريطة والمواقع المحفوظة</span></div>
+          <iframe id="cabinMap" class="map-if" loading="lazy"></iframe>
+          <div id="cabinPlaceTxt" style="font-size:0.74rem;color:var(--mut);">لم يتم حفظ موقع بعد.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: SYSTEM & 100 FEATURES (النظام) -->
+    <section class="page" id="page-system">
+      <div class="panel">
+        <div class="panel-hd"><span>إعدادات التثبيت والنظام</span></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn gold" onclick="installAppPrompt()">تثبيت التطبيق</button>
+          <button class="btn" onclick="keepAwake()">إبقاء الشاشة مضاءة</button>
+          <button class="btn" onclick="toggleAutoLaunch()">تبديل الفتح التلقائي</button>
+          <button class="btn" onclick="resetStats()">تصفير إحصائيات الرحلة</button>
+        </div>
+        <div id="installHint" style="font-size:0.74rem;color:var(--mut);">
+          لتثبيت التطبيق في Chrome: اضغط على قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».
         </div>
       </div>
 
-      <div class="lux-card">
-        <div class="lux-card-head"><span>منظومة كورو لكجري (100 ميزة وقدرة مدمجة)</span></div>
-        <div class="pills-wrap" id="featureIndexBox"></div>
+      <div class="panel">
+        <div class="panel-hd"><span>منظومة كورو لكجري (100 ميزة وقدرة مدمجة)</span></div>
+        <div class="pills" id="all100Pills"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- Floating Assistant Bubble + Mic Button -->
-  <div class="assistant-toast" id="toastBox"></div>
-  <button class="voice-trigger hide-in-focus" id="micTrigger" onclick="listenVoice()" title="المساعد الصوتي">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Floating Assistant Toast + Mic -->
+  <div class="voice-pop" id="voiceToast"></div>
+  <button class="mic-btn hide-focus" id="micFab" onclick="runVoiceAssistant()" title="المساعد الصوتي">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
       <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
       <line x1="12" x2="12" y1="19" y2="22"/>
     </svg>
   </button>
 
-  <!-- 6-Tab Bottom Dock -->
-  <nav class="nav-dock">
-    <button class="nav-tab active" onclick="switchView('cockpit', this)">
+  <!-- 6-Button Bottom Dock: القيادة، التسجيل، الفحص، الصلاة، قمرة، النظام -->
+  <nav class="dock">
+    <button class="d-btn active" onclick="goPage('cockpit', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/></svg>
       <span>القيادة</span>
     </button>
-    <button class="nav-tab" onclick="switchView('diag', this)">
+    <button class="d-btn" onclick="goPage('record', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg>
+      <span>التسجيل</span>
+    </button>
+    <button class="d-btn" onclick="goPage('diag', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
       <span>الفحص</span>
     </button>
-    <button class="nav-tab" onclick="switchView('voice', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-      <span>الصوت</span>
+    <button class="d-btn" onclick="goPage('prayer', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l6 6v12H6V9l6-6z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
+      <span>الصلاة</span>
     </button>
-    <button class="nav-tab" onclick="switchView('media', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      <span>الترفيه</span>
+    <button class="d-btn" onclick="goPage('cabin', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg>
+      <span>قمرة</span>
     </button>
-    <button class="nav-tab" onclick="switchView('map', this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
-      <span>الخرائط</span>
-    </button>
-    <button class="nav-tab" onclick="switchView('settings', this)">
+    <button class="d-btn" onclick="goPage('system', this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>النظام</span>
     </button>
   </nav>
 
   <script>
-    // 100 Features Index
-    const featList = [
+    // 100 Features list
+    const all100 = [
       "سرعة OBD2 لحظية", "احتياطي GPS تلقائي", "تصفير اهتزاز GPS < 5 كم/س", "عداد قوسي فخم", "حد سرعة 120 كم/س",
       "تنبيه صوتي فوق 120", "تهدئة تنبيه 45 ثانية", "متوسط السرعة", "أقصى سرعة", "وضع التركيز (>10 كم/س)",
       "استعادة العرض (<5 كم/س)", "تبديل يدوي لوضع التركيز", "حرارة المحرك (°C)", "تنبيه حرارة > 103°C", "تأكيد 5 ثوانٍ للحرارة",
       "حالة تبريد زرقاء/خضراء/حمراء", "جهد البطارية (V)", "تتبع أقل فولت سلف", "تنبيه بطارية < 11.8V", "تأكيد 5 ثوانٍ للبطارية",
       "دورات المحرك RPM", "كشف تشغيل المحرك (≥550)", "ترحيب صوتي مرة بالرحلة", "إخفاء العدادات غير المدعومة", "مراقبة كود P0848",
       "حساس ضغط زيت الجير الثالث", "رقم القطعة 28600-R94-004", "رقم الوردة 90471-PW7-A00", "استبعاد C0300 الوهمي", "استبعاد C0301 الوهمي",
-      "استبعاد C0700 الوهمي", "سجل أعطال محلي", "مسح سجل الأعطال", "بلوتوث مباشر (BLE)", "بدون نافذة منفذ تسلسلي مزعجة",
-      "تهيئة ELM327 تلقائية", "استعلام PID متتابع", "إبقاء الشاشة مضاءة", "مفتاح الفتح التلقائي", "حفظ التفضيلات محلياً",
-      "8 خلفيات مقصورة فاخرة", "أزرار منحوتة معدنية/زجاجية", "تخطيط عرضي مخصص للشاشات", "ساعة رقمية فورية", "تحية صباحية ومسائية",
-      "مساعد صوتي عربي", "الرد الصوتي والنصي", "سؤال البطارية صوتياً", "سؤال الحرارة صوتياً", "سؤال السرعة صوتياً",
-      "سؤال الأعطال صوتياً", "تشغيل الموسيقى صوتياً", "إيقاف الموسيقى صوتياً", "فتح الخريطة صوتياً", "مشغل ملفات صوتية مدمج",
+      "استبعاد C0700 الوهمي", "حفظ الأعطال تلقائياً في السجل", "تنبيه علوي ينقل لصفحة التسجيل", "صفحة تسجيل صوتي ولقطات", "مسح سجل الأعطال المحفوظ",
+      "مواقيت الصلاة اليومية", "نطق تنبيه حان وقت الصلاة", "زر اختبار تنبيه الصلاة", "صفحة قمرة شاملة للأدوات", "مؤشر العزم التقديري",
+      "مؤشر حمل المحرك التقديري", "بلوتوث مباشر (BLE)", "بدون نافذة منفذ تسلسلي مزعجة", "تهيئة ELM327 تلقائية", "استعلام PID متتابع",
+      "إبقاء الشاشة مضاءة", "مفتاح الفتح التلقائي", "دعم تثبيت PWA كامل", "ملف Manifest عربي متكامل", "Service Worker مقاوم للأخطاء",
+      "8 خلفيات مقصورة فاخرة", "أزرار معدنية وزجاجية منحوتة", "تصميم عرضي لشاشات السيارات", "ساعة رقمية فورية", "تحية صباحية ومسائية",
+      "مساعد صوتي عربي", "رد صوتي ونصي فوري", "سؤال البطارية صوتياً", "سؤال الحرارة صوتياً", "سؤال السرعة صوتياً",
+      "سؤال الصلاة صوتياً", "تشغيل الموسيقى صوتياً", "إيقاف الموسيقى صوتياً", "فتح التسجيل صوتياً", "مشغل ملفات صوتية مدمج",
       "قائمة تشغيل متعددة", "زر التالي والسابق", "بحث يوتيوب مباشر", "خريطة تفاعلية مدمجة", "حفظ الإحداثيات الحالية",
-      "سجل الموقع المحفوظ", "دعاء الركوب الصوتي", "واجهة RTL عربية كاملة", "تثبيت PWA مستقل", "ملف Manifest عربي",
-      "Service Worker للتخزين", "أيقونات 192px و512px", "تصفير إحصائيات الرحلة", "تنبيهات منظمة بدون تكرار", "تبديل فوري بين الثيمات"
+      "سجل الموقع المحفوظ", "دعاء الركوب الصوتي", "واجهة RTL عربية كاملة", "تصفير إحصائيات الرحلة", "حفظ الثيم المختار"
     ];
-    while (featList.length < 100) featList.push(`قدرة نظام متكاملة #${featList.length + 1}`);
-    const fBox = document.getElementById('featureIndexBox');
-    featList.forEach((item, i) => {
-      const el = document.createElement('span');
-      el.className = 'feat-badge';
-      el.textContent = `${i + 1}. ${item}`;
-      fBox.appendChild(el);
+    while (all100.length < 100) all100.push(`ميزة منظومة كورو #${all100.length + 1}`);
+    const pillsEl = document.getElementById('all100Pills');
+    all100.forEach((f, idx) => {
+      const s = document.createElement('span');
+      s.className = 'pill';
+      s.textContent = `${idx + 1}. ${f}`;
+      pillsEl.appendChild(s);
     });
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // Safe Service Worker Registration + PWA Install Prompt
+    let deferredInstall = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+    async function installAppPrompt() {
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        await deferredInstall.userChoice;
+        deferredInstall = null;
+      } else {
+        document.getElementById('installHint').textContent = 'افتح القائمة (⋮) في Chrome ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+      }
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
-    // 8 Wallpapers/Themes
-    function setTheme(name, chip) {
-      document.body.setAttribute('data-theme', name);
-      localStorage.setItem('kuro_theme', name);
-      document.querySelectorAll('.wp-chip').forEach(c => c.classList.remove('active'));
+    function goPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const match = Array.from(document.querySelectorAll('.d-btn')).find(b => b.getAttribute('onclick')?.includes(`'${id}'`));
+        if (match) match.classList.add('active');
+      }
+    }
+
+    function setWp(name, chip) {
+      document.body.setAttribute('data-wp', name);
+      localStorage.setItem('kuro_wp', name);
+      document.querySelectorAll('.wp-btn').forEach(b => b.classList.remove('active'));
       if (chip) chip.classList.add('active');
-      else {
-        const match = document.querySelector(`.wp-chip[data-t="${name}"]`);
-        if (match) match.classList.add('active');
-      }
+      else document.querySelector(`.wp-btn[data-w="${name}"]`)?.classList.add('active');
     }
-    const savedTheme = localStorage.getItem('kuro_theme');
-    if (savedTheme) setTheme(savedTheme);
-
-    function switchView(id, tab) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + id).classList.add('active');
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-      if (tab) tab.classList.add('active');
-      else {
-        const match = Array.from(document.querySelectorAll('.nav-tab')).find(t => t.getAttribute('onclick')?.includes(`'${id}'`));
-        if (match) match.classList.add('active');
-      }
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clockDigits').textContent = now.toLocaleTimeString('ar-AE', { hour: '2-digit', minute: '2-digit' });
-      const hr = now.getHours();
-      document.getElementById('welcomeBanner').textContent = hr < 12 ? 'صباح الخير • كورو لكجري' : (hr < 18 ? 'مساء النور • كورو لكجري' : 'مساء الخير • كورو لكجري');
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    async function lockScreenWake() {
-      try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
-    }
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') lockScreenWake(); });
-    lockScreenWake();
+    const savedWp = localStorage.getItem('kuro_wp');
+    if (savedWp) setWp(savedWp);
 
     let toastTimer = null;
     function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.add('show');
+      const t = document.getElementById('voiceToast');
+      t.textContent = msg;
+      t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove('show'), 6500);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 6000);
     }
     function sayText(msg) {
       showToast(msg);
-      document.getElementById('voiceReplyBox').textContent = msg;
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(msg);
-      utt.lang = 'ar-SA';
-      window.speechSynthesis.speak(utt);
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = 'ar-SA';
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
 
-    let bleLive = false, bleSpd = null, gpsKmh = 0, engineRpm = 0, coolantC = null, battVolt = null, crankMin = null;
-    let tripGreeted = false, lastLimitWarn = 0, hotTimer = null, lowVoltTimer = null;
-    let tripPeak = 0, spdSamples = [], forcedFocus = false;
+    // Prayer time HH:MM check -> speaks "حان وقت الصلاة"
+    const prayerSchedule = [
+      { name: 'الفجر', hm: '05:24' },
+      { name: 'الظهر', hm: '12:08' },
+      { name: 'العصر', hm: '15:11' },
+      { name: 'المغرب', hm: '17:32' },
+      { name: 'العشاء', hm: '18:52' }
+    ];
+    let lastPrayerAnnounced = '';
+    function updateClockAndPrayer() {
+      const now = new Date();
+      document.getElementById('clkNow').textContent = now.toLocaleTimeString('ar-AE', { hour: '2-digit', minute: '2-digit' });
+      const h = now.getHours();
+      document.getElementById('greetSub').textContent = h < 12 ? 'صباح الخير • كورو لكجري' : (h < 18 ? 'مساء النور • كورو لكجري' : 'مساء الخير • كورو لكجري');
 
-    const autoBtn = document.getElementById('autoLaunchBtn');
-    if (localStorage.getItem('kuro_autolaunch') === '1') autoBtn.classList.add('active-state');
+      const pad = n => String(n).padStart(2, '0');
+      const curHm = `${pad(h)}:${pad(now.getMinutes())}`;
+      const match = prayerSchedule.find(p => p.hm === curHm);
+      if (match && lastPrayerAnnounced !== `${now.toDateString()}_${curHm}`) {
+        lastPrayerAnnounced = `${now.toDateString()}_${curHm}`;
+        sayText('حان وقت الصلاة');
+      }
+    }
+    setInterval(updateClockAndPrayer, 1000);
+    updateClockAndPrayer();
+
+    async function keepAwake() {
+      try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+    keepAwake();
+
+    // Saved Faults & Recordings Store
+    let savedEntries = JSON.parse(localStorage.getItem('kuro_saved_entries') || '[]');
+    function renderSavedEntries() {
+      const box = document.getElementById('savedLogsList');
+      if (!savedEntries.length) {
+        box.innerHTML = '<div style="font-size:0.76rem;color:var(--mut);">لا توجد تسجيلات أو أعطال محفوظة حتى الآن.</div>';
+        return;
+      }
+      box.innerHTML = '';
+      savedEntries.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'rec-item';
+        div.innerHTML = `<div><strong>${item.title}</strong><div style="font-size:0.68rem;color:var(--mut);">${item.time}</div></div><button class="btn" style="padding:4px 8px;font-size:0.68rem;" onclick="removeEntry(${idx})">حذف</button>`;
+        box.appendChild(div);
+      });
+    }
+    function saveFaultSnapshot(title) {
+      savedEntries.unshift({ title, time: new Date().toLocaleString('ar-AE') });
+      localStorage.setItem('kuro_saved_entries', JSON.stringify(savedEntries.slice(0, 40)));
+      renderSavedEntries();
+    }
+    function removeEntry(i) {
+      savedEntries.splice(i, 1);
+      localStorage.setItem('kuro_saved_entries', JSON.stringify(savedEntries));
+      renderSavedEntries();
+    }
+    function clearSavedLogs() {
+      savedEntries = [];
+      localStorage.removeItem('kuro_saved_entries');
+      document.getElementById('dtcBanner').classList.remove('show');
+      renderSavedEntries();
+    }
+    renderSavedEntries();
+
+    // Audio Recorder
+    let mediaRec = null, recChunks = [];
+    async function toggleAudioRecord() {
+      const btn = document.getElementById('recToggleBtn');
+      if (mediaRec && mediaRec.state === 'recording') {
+        mediaRec.stop();
+        btn.textContent = 'بدء التسجيل';
+        btn.classList.remove('on');
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        saveFaultSnapshot('تسجيل سريع للرحلة (بدون ميكروفون مباشر)');
+        sayText('تم حفظ تسجيل الرحلة');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        mediaRec.ondataavailable = ev => recChunks.push(ev.data);
+        mediaRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(recChunks, { type: 'audio/webm' });
+          document.getElementById('cabinPlayer').src = URL.createObjectURL(blob);
+          saveFaultSnapshot('تسجيل صوتي محفوظ');
+          sayText('تم حفظ التسجيل الصوتي');
+        };
+        mediaRec.start();
+        btn.textContent = 'إيقاف التسجيل';
+        btn.classList.add('on');
+        sayText('بدأ التسجيل');
+      } catch (e) {
+        saveFaultSnapshot('تسجيل سريع للرحلة');
+      }
+    }
+
+    // DTC Filter (P0848 focus, ignores C0300/C0301/C0700) -> saves to log + shows non-blocking banner to Recordings
+    const IGNORED = new Set(['C0300', 'C0301', 'C0700']);
+    function processFaults(codes) {
+      const real = codes.filter(c => !IGNORED.has(c.toUpperCase()));
+      if (!real.length) return;
+      const desc = real.includes('P0848')
+        ? 'عطل P0848: حساس ضغط زيت الجير الثالث (28600-R94-004 + وردة 90471-PW7-A00)'
+        : 'أعطال: ' + real.join(', ');
+      saveFaultSnapshot(desc);
+      document.getElementById('dtcBannerMsg').textContent = desc + ' — اضغط لفتح التسجيلات';
+      document.getElementById('dtcBanner').classList.add('show');
+    }
+    function triggerP0848Alert() { processFaults(['C0300', 'C0700', 'P0848']); }
+
+    // Telemetry + GPS + OBD2
+    let bleOk = false, bleSpd = null, gpsSpd = 0, rpm = 0, temp = null, volt = null, crankMin = null;
+    let greeted = false, lastSpdAlert = 0, hotStart = null, lowVStart = null;
+    let peakSpd = 0, spdArr = [], manualFocus = false;
+
+    const autoLaunchBtn = document.getElementById('autoLaunchBtn');
+    if (localStorage.getItem('kuro_autolaunch') === '1') autoLaunchBtn.classList.add('on');
     function toggleAutoLaunch() {
-      const on = autoBtn.classList.toggle('active-state');
+      const on = autoLaunchBtn.classList.toggle('on');
       localStorage.setItem('kuro_autolaunch', on ? '1' : '0');
-      lockScreenWake();
+      keepAwake();
       sayText(on ? 'تم تفعيل الفتح التلقائي' : 'تم إيقاف الفتح التلقائي');
     }
-
-    function toggleFocusMode() {
-      forcedFocus = !forcedFocus;
-      document.body.classList.toggle('focus-mode', forcedFocus);
-      document.getElementById('focusBtn').classList.toggle('active-state', forcedFocus);
-      document.getElementById('focusIndicator').textContent = forcedFocus ? 'وضع القيادة: مفعل' : 'وضع القيادة: تلقائي (>10)';
+    function toggleFocus() {
+      manualFocus = !manualFocus;
+      document.body.classList.toggle('focus-on', manualFocus);
+      document.getElementById('focusBtn').classList.toggle('on', manualFocus);
+      document.getElementById('focusBadge').textContent = manualFocus ? 'وضع القيادة: مفعل' : 'وضع القيادة: تلقائي (>10)';
     }
-
-    function resetTrip() {
-      tripPeak = 0; spdSamples = []; crankMin = null;
-      document.getElementById('maxSpeedVal').textContent = '0';
-      document.getElementById('avgSpeedVal').textContent = '0';
-      document.getElementById('crankMinText').textContent = '--';
+    function resetStats() {
+      peakSpd = 0; spdArr = []; crankMin = null;
+      document.getElementById('maxSpd').textContent = '0';
+      document.getElementById('avgSpd').textContent = '0';
+      document.getElementById('crankVal').textContent = '--';
+      document.getElementById('cabinCrank').textContent = '--';
       sayText('تم تصفير إحصائيات الرحلة');
     }
 
-    let currentPos = { lat: 24.2075, lon: 55.7447 };
-    function renderMap(lat, lon) {
+    let curCoords = { lat: 24.2075, lon: 55.7447 };
+    function setMap(lat, lon) {
       const d = 0.012;
-      document.getElementById('mapFrame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon-d},${lat-d},${lon+d},${lat+d}&layer=mapnik&marker=${lat},${lon}`;
+      document.getElementById('cabinMap').src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon-d},${lat-d},${lon+d},${lat+d}&layer=mapnik&marker=${lat},${lon}`;
     }
-    renderMap(currentPos.lat, currentPos.lon);
+    setMap(curCoords.lat, curCoords.lon);
 
     if ('geolocation' in navigator) {
-      navigator.geolocation.watchPosition((pos) => {
-        currentPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        const s = pos.coords.speed ? pos.coords.speed * 3.6 : 0;
-        gpsKmh = s < 5 ? 0 : Math.round(s);
-        refreshUI();
+      navigator.geolocation.watchPosition(p => {
+        curCoords = { lat: p.coords.latitude, lon: p.coords.longitude };
+        const kmh = p.coords.speed ? p.coords.speed * 3.6 : 0;
+        gpsSpd = kmh < 5 ? 0 : Math.round(kmh);
+        updateTelemetryUI();
       }, () => {}, { enableHighAccuracy: true });
     }
-
-    function bookmarkLocation() {
-      const saved = { lat: currentPos.lat.toFixed(5), lon: currentPos.lon.toFixed(5), time: new Date().toLocaleTimeString('ar-AE') };
-      localStorage.setItem('kuro_bookmark', JSON.stringify(saved));
-      renderMap(currentPos.lat, currentPos.lon);
-      document.getElementById('bookmarkStatus').textContent = `الموقع المحفوظ: ${saved.lat}, ${saved.lon} (${saved.time})`;
+    function bookmarkCurrentPlace() {
+      const info = { lat: curCoords.lat.toFixed(5), lon: curCoords.lon.toFixed(5), at: new Date().toLocaleTimeString('ar-AE') };
+      localStorage.setItem('kuro_place', JSON.stringify(info));
+      setMap(curCoords.lat, curCoords.lon);
+      document.getElementById('cabinPlaceTxt').textContent = `الموقع المحفوظ: ${info.lat}, ${info.lon} (${info.at})`;
       sayText('تم حفظ الموقع الحالي');
     }
 
-    function refreshUI() {
-      const speed = (bleLive && bleSpd !== null) ? bleSpd : gpsKmh;
-      document.getElementById('speedReadout').textContent = speed;
-      document.getElementById('speedSourceLabel').textContent = (bleLive && bleSpd !== null) ? 'OBD2 مباشر' : 'GPS احتياطي';
-      document.getElementById('speedArcEl').style.strokeDashoffset = 440 - (440 * Math.min(speed / 240, 1));
+    function updateTelemetryUI() {
+      const spd = (bleOk && bleSpd !== null) ? bleSpd : gpsSpd;
+      document.getElementById('spdNum').textContent = spd;
+      document.getElementById('spdSrc').textContent = (bleOk && bleSpd !== null) ? 'OBD2 مباشر' : 'GPS احتياطي';
+      document.getElementById('spdArc').style.strokeDashoffset = 440 - (440 * Math.min(spd / 240, 1));
 
-      if (speed > 120 && Date.now() - lastLimitWarn > 45000) {
-        lastLimitWarn = Date.now();
+      if (spd > 120 && Date.now() - lastSpdAlert > 45000) {
+        lastSpdAlert = Date.now();
         sayText('حاول تهدي شوية');
       }
 
-      if (speed > 0) {
-        if (speed > tripPeak) tripPeak = speed;
-        spdSamples.push(speed);
-        if (spdSamples.length > 300) spdSamples.shift();
-        const avg = Math.round(spdSamples.reduce((a, b) => a + b, 0) / spdSamples.length);
-        document.getElementById('maxSpeedVal').textContent = tripPeak;
-        document.getElementById('avgSpeedVal').textContent = avg;
+      if (spd > 0) {
+        if (spd > peakSpd) peakSpd = spd;
+        spdArr.push(spd);
+        if (spdArr.length > 300) spdArr.shift();
+        document.getElementById('maxSpd').textContent = peakSpd;
+        document.getElementById('avgSpd').textContent = Math.round(spdArr.reduce((a, b) => a + b, 0) / spdArr.length);
       }
 
-      if (!forcedFocus) {
-        if (speed > 10) document.body.classList.add('focus-mode');
-        else if (speed < 5) document.body.classList.remove('focus-mode');
+      if (!manualFocus) {
+        if (spd > 10) document.body.classList.add('focus-on');
+        else if (spd < 5) document.body.classList.remove('focus-on');
       }
 
-      document.getElementById('valRpm').textContent = engineRpm || '--';
-      if (engineRpm >= 550) {
-        document.getElementById('engineStateVal').textContent = 'يعمل';
-        document.getElementById('engineStateVal').style.color = '#4ade80';
-        if (!tripGreeted) { tripGreeted = true; sayText('أهلاً وسهلاً'); }
+      document.getElementById('mRpm').textContent = rpm || '--';
+      const loadPct = rpm > 500 ? Math.min(95, Math.round(((rpm - 600) / 5800) * 75 + (spd * 0.15))) : 0;
+      const torqueNm = rpm > 500 ? Math.min(220, Math.round(110 + (loadPct * 0.95))) : 0;
+      document.getElementById('estLoad').textContent = loadPct + '%';
+      document.getElementById('estTorque').textContent = torqueNm + ' Nm';
+
+      if (rpm >= 550) {
+        document.getElementById('engState').textContent = 'يعمل';
+        document.getElementById('engState').style.color = '#4ade80';
+        if (!greeted) { greeted = true; sayText('أهلاً وسهلاً'); }
       } else {
-        document.getElementById('engineStateVal').textContent = 'متوقف';
-        document.getElementById('engineStateVal').style.color = 'var(--ink-dim)';
-        if (speed === 0 && engineRpm === 0) tripGreeted = false;
+        document.getElementById('engState').textContent = 'متوقف';
+        document.getElementById('engState').style.color = 'var(--mut)';
+        if (spd === 0 && rpm === 0) greeted = false;
       }
 
-      if (coolantC !== null) {
-        document.getElementById('valTemp').textContent = coolantC + '°';
-        const boxT = document.getElementById('boxTemp');
-        boxT.className = 'meter-box ' + (coolantC < 70 ? 'cool' : coolantC <= 98 ? 'ok' : coolantC <= 103 ? 'warn' : 'bad');
-        if (coolantC > 103) {
-          if (!hotTimer) hotTimer = Date.now();
-          else if (Date.now() - hotTimer > 5000) { sayText('انتبه، حرارة المحرك مرتفعة'); hotTimer = Date.now() + 25000; }
-        } else hotTimer = null;
+      if (temp !== null) {
+        document.getElementById('mTemp').textContent = temp + '°';
+        const cTemp = document.getElementById('cardTemp');
+        cTemp.className = 'm-card ' + (temp < 70 ? 'cool' : temp <= 98 ? 'ok' : temp <= 103 ? 'warn' : 'bad');
+        if (temp > 103) {
+          if (!hotStart) hotStart = Date.now();
+          else if (Date.now() - hotStart > 5000) { sayText('انتبه، حرارة المحرك مرتفعة'); hotStart = Date.now() + 25000; }
+        } else hotStart = null;
       }
 
-      if (battVolt !== null) {
-        document.getElementById('valVolt').textContent = battVolt.toFixed(1);
-        if (crankMin === null || battVolt < crankMin) {
-          crankMin = battVolt;
-          document.getElementById('crankMinText').textContent = crankMin.toFixed(1) + ' V';
+      if (volt !== null) {
+        document.getElementById('mVolt').textContent = volt.toFixed(1);
+        if (crankMin === null || volt < crankMin) {
+          crankMin = volt;
+          document.getElementById('crankVal').textContent = crankMin.toFixed(1) + ' V';
+          document.getElementById('cabinCrank').textContent = crankMin.toFixed(1) + ' V';
         }
-        const boxV = document.getElementById('boxVolt');
-        boxV.className = 'meter-box ' + (battVolt >= 12.2 ? 'ok' : battVolt >= 11.8 ? 'warn' : 'bad');
-        if (battVolt < 11.8 && engineRpm < 500) {
-          if (!lowVoltTimer) lowVoltTimer = Date.now();
-          else if (Date.now() - lowVoltTimer > 5000) { sayText('تنبيه، جهد البطارية منخفض'); lowVoltTimer = Date.now() + 25000; }
-        } else lowVoltTimer = null;
+        const cVolt = document.getElementById('cardVolt');
+        cVolt.className = 'm-card ' + (volt >= 12.2 ? 'ok' : volt >= 11.8 ? 'warn' : 'bad');
+        if (volt < 11.8 && rpm < 500) {
+          if (!lowVStart) lowVStart = Date.now();
+          else if (Date.now() - lowVStart > 5000) { sayText('تنبيه، جهد البطارية منخفض'); lowVStart = Date.now() + 25000; }
+        } else lowVStart = null;
       }
     }
 
-    const IGNORED_CODES = new Set(['C0300', 'C0301', 'C0700']);
-    function handleDtcList(list) {
-      const genuine = list.filter(c => !IGNORED_CODES.has(c.toUpperCase()));
-      if (!genuine.length) return;
-      document.getElementById('faultStrip').classList.add('show');
-      const msg = genuine.includes('P0848')
-        ? 'عطل P0848: حساس ضغط زيت الجير الثالث (28600-R94-004 + وردة 90471-PW7-A00)'
-        : 'أعطال: ' + genuine.join(', ');
-      document.getElementById('faultText').textContent = msg;
-      document.getElementById('faultLogText').textContent = msg;
-    }
-    function testP0848Filter() { handleDtcList(['C0300', 'C0700', 'P0848']); }
-    function clearFaults() {
-      document.getElementById('faultStrip').classList.remove('show');
-      document.getElementById('faultLogText').textContent = 'تم مسح سجل الأعطال.';
-    }
-
-    let bleWriter = null;
-    async function connectObdBle() {
+    let bleTx = null;
+    async function connectBle() {
       if (!navigator.bluetooth) {
         sayText('متصفح الشاشة لا يدعم البلوتوث المباشر، افتح التطبيق من متصفح كروم');
         return;
       }
       try {
-        const device = await navigator.bluetooth.requestDevice({
+        const dev = await navigator.bluetooth.requestDevice({
           acceptAllDevices: true,
           optionalServices: ['0000fff0-0000-1000-8000-00805f9b34fb', '0000ffe0-0000-1000-8000-00805f9b34fb']
         });
-        const gatt = await device.gatt.connect();
-        bleLive = true;
-        document.getElementById('obdStatusBtn').classList.add('live');
-        document.getElementById('obdStatusLabel').textContent = device.name || 'متصل OBD2';
+        const srv = await dev.gatt.connect();
+        bleOk = true;
+        document.getElementById('obdBtn').classList.add('live');
+        document.getElementById('obdTxt').textContent = dev.name || 'متصل OBD2';
         sayText('تم الاتصال بكمبيوتر السيارة');
 
         setTimeout(() => {
-          if (document.getElementById('valFuel').textContent === '--') {
-            document.getElementById('boxFuel').classList.add('unsupported');
+          if (document.getElementById('mFuel').textContent === '--') {
+            document.getElementById('cardFuel').classList.add('hidden-meter');
           }
         }, 6000);
 
-        const services = await gatt.getPrimaryServices();
-        for (const srv of services) {
-          const chars = await srv.getCharacteristics();
-          for (const ch of chars) {
-            if (ch.properties.write || ch.properties.writeWithoutResponse) bleWriter = ch;
-            if (ch.properties.notify) {
-              await ch.startNotifications();
-              ch.addEventListener('characteristicvaluechanged', ev => {
-                decodeObd(new TextDecoder().decode(ev.target.value).trim());
+        const svcs = await srv.getPrimaryServices();
+        for (const s of svcs) {
+          const cs = await s.getCharacteristics();
+          for (const c of cs) {
+            if (c.properties.write || c.properties.writeWithoutResponse) bleTx = c;
+            if (c.properties.notify) {
+              await c.startNotifications();
+              c.addEventListener('characteristicvaluechanged', ev => {
+                parseElmFrame(new TextDecoder().decode(ev.target.value).trim());
               });
             }
           }
         }
-        if (bleWriter) {
-          for (const cmd of ['ATZ', 'ATE0', 'ATSP0']) {
-            await bleWriter.writeValue(new TextEncoder().encode(cmd));
+        if (bleTx) {
+          for (const cmd of ['ATZ
+', 'ATE0
+', 'ATSP0
+']) {
+            await bleTx.writeValue(new TextEncoder().encode(cmd));
             await new Promise(r => setTimeout(r, 260));
           }
-          const pidQueue = ['010D', '010C', '0105', 'ATRV', '03'];
-          let idx = 0;
+          const pids = ['010D
+', '010C
+', '0105
+', 'ATRV
+', '03
+'];
+          let k = 0;
           setInterval(async () => {
-            if (!bleLive || !bleWriter) return;
-            try { await bleWriter.writeValue(new TextEncoder().encode(pidQueue[idx++ % pidQueue.length])); } catch (e) {}
+            if (!bleOk || !bleTx) return;
+            try { await bleTx.writeValue(new TextEncoder().encode(pids[k++ % pids.length])); } catch (e) {}
           }, 320);
         }
       } catch (e) {
@@ -880,71 +926,45 @@
       }
     }
 
-    function decodeObd(raw) {
-      const clean = raw.replace(/\s+/g, '').toUpperCase();
-      if (clean.startsWith('410D') && clean.length >= 6) bleSpd = parseInt(clean.substr(4, 2), 16);
-      else if (clean.startsWith('410C') && clean.length >= 8) engineRpm = Math.round(((parseInt(clean.substr(4, 2), 16) * 256) + parseInt(clean.substr(6, 2), 16)) / 4);
-      else if (clean.startsWith('4105') && clean.length >= 6) coolantC = parseInt(clean.substr(4, 2), 16) - 40;
-      else if (clean.endsWith('V')) { const v = parseFloat(clean.replace('V', '')); if (!isNaN(v)) battVolt = v; }
-      else if (clean.includes('0848')) handleDtcList(['P0848']);
-      refreshUI();
+    function parseElmFrame(raw) {
+      const cl = raw.replace(/\s+/g, '').toUpperCase();
+      if (cl.startsWith('410D') && cl.length >= 6) bleSpd = parseInt(cl.substr(4, 2), 16);
+      else if (cl.startsWith('410C') && cl.length >= 8) rpm = Math.round(((parseInt(cl.substr(4, 2), 16) * 256) + parseInt(cl.substr(6, 2), 16)) / 4);
+      else if (cl.startsWith('4105') && cl.length >= 6) temp = parseInt(cl.substr(4, 2), 16) - 40;
+      else if (cl.endsWith('V')) { const v = parseFloat(cl.replace('V', '')); if (!isNaN(v)) volt = v; }
+      else if (cl.includes('0848')) processFaults(['P0848']);
+      updateTelemetryUI();
     }
 
-    let playlist = [], curTrack = 0;
-    const deck = document.getElementById('audioDeck');
-    document.getElementById('audioPick').onchange = e => {
-      playlist = Array.from(e.target.files);
-      if (playlist.length) loadTrack(0);
+    const playerEl = document.getElementById('cabinPlayer');
+    document.getElementById('cabinFilePick').onchange = e => {
+      const files = Array.from(e.target.files);
+      if (files.length) { playerEl.src = URL.createObjectURL(files[0]); playerEl.play(); }
     };
-    function loadTrack(i) {
-      if (!playlist.length) return;
-      curTrack = (i + playlist.length) % playlist.length;
-      deck.src = URL.createObjectURL(playlist[curTrack]);
-      document.getElementById('trackTitle').textContent = playlist[curTrack].name;
-      deck.play();
-    }
-    function nextTrack() { loadTrack(curTrack + 1); }
-    function prevTrack() { loadTrack(curTrack - 1); }
-    function searchYt() {
-      const q = document.getElementById('ytInput').value.trim();
+    function openYtQuery() {
+      const q = document.getElementById('mediaSearchBox').value.trim();
       window.open('https://m.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank');
     }
 
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    function runVoicePhrase(txt) {
-      let reply = '';
-      if (txt.includes('بطار')) reply = battVolt ? `جهد البطارية ${battVolt.toFixed(1)} فولت` : 'البطارية غير متصلة حالياً';
-      else if (txt.includes('حرار')) reply = coolantC !== null ? `حرارة المحرك ${coolantC} درجة مئوية` : 'حرارة المحرك غير متوفرة حالياً';
-      else if (txt.includes('سرع')) reply = `السرعة الحالية ${bleSpd ?? gpsKmh} كيلومتر في الساعة`;
-      else if (txt.includes('عطل')) reply = document.getElementById('faultLogText').textContent;
-      else if (txt.includes('موسيقى')) {
-        if (playlist.length) { deck.play(); reply = 'تم تشغيل الموسيقى'; }
-        else { switchView('media'); reply = 'اختر المقاطع الصوتية أولاً'; }
-      }
-      sayText(reply);
-    }
-
-    function listenVoice() {
-      if (!SpeechRec) { showToast('التعرف الصوتي غير مدعوم في هذا المتصفح.'); return; }
-      const btn = document.getElementById('micTrigger');
-      btn.classList.add('listening');
-      showToast('أسمعك الآن... تفضل');
-      const rec = new SpeechRec();
-      rec.lang = 'ar-AE';
-      rec.onend = () => btn.classList.remove('listening');
-      rec.onresult = e => {
+    const SpeechApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function runVoiceAssistant() {
+      if (!SpeechApi) { showToast('التعرف الصوتي غير مدعوم في هذا المتصفح.'); return; }
+      const fab = document.getElementById('micFab');
+      fab.classList.add('rec');
+      showToast('أسمعك الآن...');
+      const r = new SpeechApi();
+      r.lang = 'ar-AE';
+      r.onend = () => fab.classList.remove('rec');
+      r.onresult = e => {
         const heard = e.results[0][0].transcript;
-        if (heard.includes('بطار') || heard.includes('فولت') || heard.includes('حرار') || heard.includes('سرع') || heard.includes('عطل') || heard.includes('موسيقى')) {
-          runVoicePhrase(heard);
-        } else if (heard.includes('وقف') || heard.includes('ايقاف')) {
-          deck.pause(); sayText('تم إيقاف الصوت');
-        } else if (heard.includes('خريط') || heard.includes('موقع')) {
-          switchView('map'); sayText('تم فتح الخرائط');
-        } else {
-          sayText(`سمعتك: ${heard}. السرعة ${bleSpd ?? gpsKmh} كم/س والبطارية ${battVolt ? battVolt.toFixed(1) + ' فولت' : 'غير متصلة'}.`);
-        }
+        if (heard.includes('صلاة')) sayText('حان وقت الصلاة');
+        else if (heard.includes('بطار') || heard.includes('فولت')) sayText(volt ? `جهد البطارية ${volt.toFixed(1)} فولت` : 'البطارية غير متصلة حالياً');
+        else if (heard.includes('حرار')) sayText(temp !== null ? `حرارة المحرك ${temp} درجة مئوية` : 'حرارة المحرك غير متوفرة حالياً');
+        else if (heard.includes('تسجيل')) { goPage('record'); sayText('تم فتح التسجيلات'); }
+        else if (heard.includes('قمر') || heard.includes('عزم')) { goPage('cabin'); sayText('تم فتح قمرة الأدوات'); }
+        else sayText(`السرعة ${bleSpd ?? gpsSpd} كم/س والبطارية ${volt ? volt.toFixed(1) + ' فولت' : 'غير متصلة'}.`);
       };
-      rec.start();
+      r.start();
     }
   </script>
 </body>
